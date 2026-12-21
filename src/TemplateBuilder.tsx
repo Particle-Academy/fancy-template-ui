@@ -225,7 +225,7 @@ export function TemplateBuilder({
     <BuilderContext.Provider value={contextValue}>
       <div className={className} data-ftb-builder={surfaceId} data-read-only={readOnly ? "" : undefined}>
         {drifting && (
-          <Callout color="amber" className="mb-3" data-ftb-drift="">
+          <Callout color="warning" className="mb-3" data-ftb-drift="">
             <div className="flex flex-col gap-2">
               <span>
                 This template&apos;s document was changed outside the builder after it was last saved, so the two no longer match. Choose which to keep.
@@ -263,12 +263,12 @@ export function TemplateBuilder({
         {opened.notices
           .filter((n) => !n.startsWith("The document was edited"))
           .map((n) => (
-            <Callout key={n} color="blue" className="mb-3" data-ftb-notice="">
+            <Callout key={n} color="info" className="mb-3" data-ftb-notice="">
               {n}
             </Callout>
           ))}
         {looseProblems.length > 0 && (
-          <Callout color="red" className="mb-3" data-ftb-problems="">
+          <Callout color="danger" className="mb-3" data-ftb-problems="">
             {looseProblems.map((p) => p.message).join(" ")}
           </Callout>
         )}

@@ -104,7 +104,7 @@ function AddMenu({ parent }: AddMenuProps) {
         </Dropdown.Items>
       </Dropdown>
       {refusal && (
-        <Callout color="amber" className="mt-2" data-ftb-refusal="">
+        <Callout color="warning" className="mt-2" data-ftb-refusal="">
           {refusal}
         </Callout>
       )}
@@ -147,10 +147,10 @@ function BlockRow({ node, handleProps }: { node: BuilderNode; handleProps?: Reco
             {summary(node, labelOf)}
           </Text>
         </Button>
-        {kind?.required === "once" && <Badge size="sm" color="blue">Required</Badge>}
+        {kind?.required === "once" && <Badge size="sm" color="info">Required</Badge>}
         {node.type === "raw" && <Badge size="sm" color="zinc">Read-only</Badge>}
         {problems.length > 0 && (
-          <Badge size="sm" color="red" data-ftb-problem={node.id} title={problems.map((p) => p.message).join("\n")}>
+          <Badge size="sm" color="danger" data-ftb-problem={node.id} title={problems.map((p) => p.message).join("\n")}>
             {problems.length} problem{problems.length > 1 ? "s" : ""}
           </Badge>
         )}
@@ -170,7 +170,7 @@ function BlockRow({ node, handleProps }: { node: BuilderNode; handleProps?: Reco
           }}
         />
       </div>
-      {refusal && <Callout color="amber" className="mt-2">{refusal}</Callout>}
+      {refusal && <Callout color="warning" className="mt-2">{refusal}</Callout>}
       {node.type === "repeat" && (
         <div className="mt-2 border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]">
           <BlockGrid parent={node.id} />

@@ -89,20 +89,20 @@ export function TemplatePreview({
     body = <Text size="sm" color="muted">No preview: the host supplies neither renderPreview nor renderDraft.</Text>;
   } else if (dataErrors.length) {
     body = (
-      <Callout color="amber" data-ftb-preview-data-errors="">
+      <Callout color="warning" data-ftb-preview-data-errors="">
         The preview data does not fit the template: {dataErrors.map((e) => `${e.code} at ${e.path || "(root)"}`).join(", ")}.
       </Callout>
     );
   } else if (mode === "exact") {
     body = (
       <>
-        {exactError && <Callout color="red" data-ftb-preview-error="">{exactError}</Callout>}
+        {exactError && <Callout color="danger" data-ftb-preview-error="">{exactError}</Callout>}
         {pages ? <PdfViewer pages={pages} /> : <Text size="sm" color="muted">Rendering the pages...</Text>}
       </>
     );
   } else {
     body = draft?.error ? (
-      <Callout color="red" data-ftb-preview-error="">{draft.error}</Callout>
+      <Callout color="danger" data-ftb-preview-error="">{draft.error}</Callout>
     ) : draft?.doc && renderDraft ? (
       renderDraft(draft.doc)
     ) : null;
@@ -122,7 +122,7 @@ export function TemplatePreview({
             </Tabs>
           ) : null}
           {mode === "draft" && (
-            <Badge size="sm" color="amber" data-ftb-draft-warning="">
+            <Badge size="sm" color="warning" data-ftb-draft-warning="">
               Draft view: page breaks may differ
             </Badge>
           )}

@@ -265,7 +265,7 @@ function HostSettings({ node }: { node: BuilderNode }) {
   const kind = kindOf(node, kinds);
   if (!kind) {
     return (
-      <Callout color="amber">
+      <Callout color="warning">
         This block&apos;s kind is not registered here, so it is locked. It keeps its settings and prints exactly as it was last saved.
       </Callout>
     );
@@ -360,7 +360,7 @@ export function BlockSettings({ className }: BlockSettingsProps) {
       <Card.Body>
         <div className="flex flex-col gap-3">
           {problems.map((p, i) => (
-            <Callout key={i} color="red" data-ftb-problem-detail={node.id}>
+            <Callout key={i} color="danger" data-ftb-problem-detail={node.id}>
               {p.message}
             </Callout>
           ))}

@@ -11,12 +11,18 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
 ### Security
 
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.
 
 ### Changed
 
+- **BREAKING: needs `@particle-academy/react-fancy` 6.33.0 or newer** (peer range `>=6.33.0 <7.0.0`, was `>=6.29.0 <8.0`), the release that added the intent colours used below. **To do:** `npm install @particle-academy/react-fancy@^6.33.0` before or with this upgrade. No prop changed.
+- **Every colour follows the theme.** The builder passed fixed hues to react-fancy, which a theme cannot restyle. It now passes intents: problems and preview errors are `danger`; refusals, drift and draft warnings are `warning`; notices, "Required" and the suggestion count are `info`; accepting a suggestion is `success`. The colours a person picks for their document are untouched.
+
+  **What looks different by default:** the Accept button on a suggested change moves from green to emerald. Everything else paints the same hue as before until a theme sets `--fancy-p-*`.
 - CI: re-pin org third-party allowlist to 2614224
 
 ## [0.1.0] - 2026-11-18

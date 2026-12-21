@@ -38,7 +38,7 @@ export function PendingChanges({ pending, onAccept, onReject, className }: Pendi
   return (
     <Card className={className} padding="md" data-ftb-pending-list="">
       <Card.Header>
-        <span className="font-semibold">Suggested changes</span> <Badge size="sm" color="blue">{pending.length}</Badge>
+        <span className="font-semibold">Suggested changes</span> <Badge size="sm" color="info">{pending.length}</Badge>
       </Card.Header>
       <Card.Body>
         <ul className="flex flex-col gap-2">
@@ -51,7 +51,7 @@ export function PendingChanges({ pending, onAccept, onReject, className }: Pendi
                   {p.actor?.name && <Text size="xs" color="muted">from {p.actor.name}</Text>}
                   {blocked && <Text size="xs" color="danger">{blocked}</Text>}
                 </div>
-                <Button type="button" size="xs" color="green" disabled={readOnly || blocked !== null} data-ftb-accept={p.id} onClick={() => onAccept(p)}>
+                <Button type="button" size="xs" color="success" disabled={readOnly || blocked !== null} data-ftb-accept={p.id} onClick={() => onAccept(p)}>
                   Accept
                 </Button>
                 <Button type="button" size="xs" variant="ghost" data-ftb-reject={p.id} onClick={() => onReject(p)}>
