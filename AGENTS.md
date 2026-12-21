@@ -17,7 +17,7 @@ needs `particle-academy/fancy-template` and `particle-academy/fine-print`
 ## Find it on the Fancy MCP server
 
 The catalog server is `https://ui.particle.academy/mcp` (streamable HTTP, no API
-key; MCP id `fancy-ui`). Once listed, the registry slug is `fancy-template-ui`.
+key; MCP id `fancy-ui`). The registry slug is `fancy-template-ui`.
 
 ## API essentials
 
