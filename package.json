@@ -1,6 +1,6 @@
 {
   "name": "@particle-academy/fancy-template-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A visual builder for paged document templates: a block list, the selected block's settings and a paged preview that is page for page what fine-print writes. Edits one fancy-template envelope, controlled and JSON; fields from a host list as chips, host block kinds, repeating sections, and agent edits staged for a person to accept.",
   "keywords": [
     "document-builder",
