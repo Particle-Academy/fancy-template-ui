@@ -5,7 +5,6 @@ import { useBuilder } from "./context";
 import { hostBlock, hostType, kindOf, makeNode, orderAt } from "./core/model";
 import { checkOp } from "./core/ops";
 import type { BuilderNode, HeadingProps, RepeatProps, TextProps } from "./core/types";
-import { neutralBadge } from "./neutral";
 
 export const BUILTIN_LABELS: Record<string, string> = {
   heading: "Heading",
@@ -149,7 +148,7 @@ function BlockRow({ node, handleProps }: { node: BuilderNode; handleProps?: Reco
           </Text>
         </Button>
         {kind?.required === "once" && <Badge size="sm" color="info">Required</Badge>}
-        {node.type === "raw" && <Badge size="sm" className={neutralBadge}>Read-only</Badge>}
+        {node.type === "raw" && <Badge size="sm">Read-only</Badge>}
         {problems.length > 0 && (
           <Badge size="sm" color="danger" data-ftb-problem={node.id} title={problems.map((p) => p.message).join("\n")}>
             {problems.length} problem{problems.length > 1 ? "s" : ""}
