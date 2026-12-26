@@ -6,6 +6,7 @@ import { htmlToParas, htmlToRuns, parasToHtml, runsToHtml } from "./runs-html";
 import { BUILTIN_LABELS } from "./BlockList";
 import { kindOf } from "./core/model";
 import type { BlockStyle, BuilderNode, DividerProps, FieldDef, HeadingProps, ImageProps, JsonObject, RepeatProps, RichRun, SpacerProps, TableProps, TextProps } from "./core/types";
+import { neutralCallout } from "./neutral";
 
 const ALIGN_OPTIONS = [
   { value: "", label: "Default" },
@@ -343,7 +344,7 @@ export function BlockSettings({ className }: BlockSettingsProps) {
       break;
     case "raw":
       body = (
-        <Callout color="zinc">
+        <Callout className={neutralCallout}>
           This part of the template was written outside the builder and has no matching block. It is kept exactly as written and prints unchanged.
         </Callout>
       );

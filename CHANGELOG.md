@@ -13,6 +13,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **The "Read-only" badge and the notice for a block kept as written read the kit's `--fancy-*` tokens.** They were a fixed grey. The badge reads `--fancy-surface-muted` and `--fancy-text-soft` (dark: `--fancy-p-neutral-900` and `--fancy-text-soft-dark`); the notice reads the neutral scale (`--fancy-p-neutral-50` to `-950`). **What to do:** normally nothing. With no token set every colour is the same, in light and dark. If your app already sets these tokens, look at a template with an unmapped block once after upgrading.
 - **Docs:** the README and `AGENTS.md` say this package is on the Fancy MCP catalog server, which it is. No code changed; nothing to do.
 
 ## [0.2.0] - 2026-12-21
