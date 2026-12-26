@@ -11,6 +11,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
 ### Changed
 
 - **BREAKING: requires react-fancy 6.34.0 or newer.** Upgrade the host's peer
